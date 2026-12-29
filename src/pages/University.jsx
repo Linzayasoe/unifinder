@@ -11,9 +11,7 @@ function University() {
   const [searchParams, setSearchParams] = useSearchParams();
 
   // pagination
-  const [currentPage, setCurrentPage] = useState(
-    Number(searchParams.get("page")) || 1,
-  );
+  const [currentPage, setCurrentPage] = useState(Number(searchParams.get("page")) || 1);
   const [totalPages, setTotalPages] = useState(1);
 
   // filter by country
@@ -41,10 +39,7 @@ function University() {
     const searchValue = search.toLowerCase().trim();
 
     const find_result_found = countries.find((item) => {
-      return (
-        item?.name?.toLowerCase().trim() == searchValue ||
-        item?.slug?.toLowerCase().trim() == searchValue
-      );
+      return item?.name?.toLowerCase().trim() == searchValue || item?.slug?.toLowerCase().trim() == searchValue;
     });
 
     // uni and country fetch
@@ -55,9 +50,12 @@ function University() {
     } else if (find_result_found) {
       // search country
       url = `https://studyqa.com/api/v1/universities?country=${find_result_found.slug}&page=${page}`;
-    } else {
+    } else if (searchValue) {
       // search university
       url = `https://studyqa.com/api/v1/universities?q=${encodeURIComponent(searchValue)}&page=${page}`;
+    } else {
+      // no search + "All Countries" => list all universities
+      url = `https://studyqa.com/api/v1/universities?page=${page}`;
     }
 
     const response = await fetch(url);
@@ -71,6 +69,11 @@ function University() {
     setTotalPages(data.meta?.pages || 1);
     setSearchParams({ page: String(data.meta?.page || page) });
   };
+
+  // load all universities on first render ("All Countries" default)
+  useEffect(() => {
+    fetch_api("", currentPage, "");
+  }, []);
 
   useEffect(() => {
     console.log("Updated results:", results);
