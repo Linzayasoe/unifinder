@@ -27,14 +27,14 @@ function Uniresult({
           {totalUni} {totalUni === 1 ? "University" : "Universities"} Found
         </h3>
       ) : (
-        <h3 className="text-lg font-semibold text-soft-blue">0 University Found</h3>
+        <h3 className="text-lg font-semibold text-black">0 University Found</h3>
       )}
 
       {results.map((item) => {
         return (
           <div
             key={item.id}
-            className="w-full min-h-[200px] flex md:flex-row md:items-center gap-5 md:gap-8 bg-soft-blue text-white p-5 sm:p-7 mt-4 rounded-2xl shadow-2xl hover:bg-soft-blue-dark transition-all duration-200 cursor-pointer"
+            className="w-full min-h-[200px] flex md:flex-row md:items-center gap-5 md:gap-8 bg-gray-300 text-black p-5 sm:p-7 mt-4 rounded-2xl shadow-2xl hover:bg-soft-blue-dark transition-all duration-200 cursor-pointer"
           >
             <div className="flex justify-between items-end w-full">
               <div className="space-y-7">
