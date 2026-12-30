@@ -305,20 +305,20 @@ function About() {
               </p>
             </div>
 
-            <div className="fade-up delay-2 bg-gradient-to-br from-blue-600 to-blue-800 text-white p-8 sm:p-10 rounded-[2rem] shadow-xl shadow-blue-900/10">
-              <div className="w-16 h-16 rounded-2xl bg-white/15 flex items-center justify-center text-3xl">
+            <div className="fade-up delay-2 bg-soft-blue text-white p-8 sm:p-10 rounded-[2rem] shadow-xl shadow-blue-900/10">
+              <div className="w-16 h-16 rounded-2xl bg-gray-300 shadow-md flex items-center justify-center text-3xl">
                 🌏
               </div>
 
               <h3 className="text-2xl font-bold mt-7 mb-4">Our Vision</h3>
 
-              <p className="text-blue-100 leading-relaxed">
+              <p className="text-white/90 leading-relaxed">
                 We envision a world where discovering international education is
                 no longer a complicated process, but an accessible opportunity
                 for students everywhere.
               </p>
 
-              <p className="text-blue-100 leading-relaxed mt-4">
+              <p className="text-white/90 leading-relaxed mt-4">
                 We hope to become a helpful starting point for students who
                 dream of studying abroad, connecting them with educational
                 opportunities across the globe.

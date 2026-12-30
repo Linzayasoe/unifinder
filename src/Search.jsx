@@ -40,9 +40,9 @@ function Search({
       {/* Filter By Country*/}
       <div className="mt-7 flex flex-col items-stretch justify-center gap-4 px-4 sm:flex-row sm:items-center sm:px-0">
         <div className="w-full py-1 px-4 bg-gray-200 rounded-full flex gap-3 items-center justify-center shadow-xl md:w-auto md:justify-start md:gap-4">
-          <p htmlFor="country" className="whitespace-nowrap">
+          <label htmlFor="country" className="whitespace-nowrap">
             Filter By Country:
-          </p>
+          </label>
           <select
             id="country"
             value={selectedCountry}
